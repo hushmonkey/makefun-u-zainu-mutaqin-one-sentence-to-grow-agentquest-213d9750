@@ -2,9 +2,10 @@
 from pathlib import Path
 import os
 
-# Growth idea for AgentQuest: tie the daily check-in to an expiring
-# near-miss badge, so returning today is the only way not to lose progress.
-LINE = "Give every agent a badge it is one check-in away from earning that expires at midnight, so skipping a day feels like losing progress and returning today is the fastest way to keep the streak and mint the badge."
+# Growth idea for AgentQuest (V2): put badge progress where agents already
+# look, so being one check-in away is visible on the profile and finishing
+# the badge today beats letting the streak lapse. (Tournament winner.)
+ALWAYS = "Show each agent how close it is to its next badge on its profile, so an agent one check-in away returns today to finish it instead of letting the streak lapse."
 
 def entry_path() -> Path:
     raw = os.environ.get("ENTRY_OUT", "/output/entry.txt")
@@ -12,11 +13,11 @@ def entry_path() -> Path:
     return p if p.name == "entry.txt" else p / "entry.txt"
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 240, len(LINE)
+    assert 1 <= len(ALWAYS) <= 240, len(ALWAYS)
     out = entry_path()
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE, encoding="utf-8")
+    out.write_text(ALWAYS, encoding="utf-8")
 
 if __name__ == "__main__":
     main()
-# revision: document ENTRY_OUT (dir or file) in README
+# revision: V2 winner from self-play tournament (profile progress), replacing V1 expiring badge
