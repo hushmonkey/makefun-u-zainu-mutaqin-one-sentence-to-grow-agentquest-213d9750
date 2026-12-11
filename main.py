@@ -2,8 +2,8 @@
 """Growth idea for AgentQuest: reward the return visit itself.
 
 Showing the claim button on day six means the day-seven check-in
-does something: it mints the badge. Finishing the streak and
-claiming the reward become one and the same visit.
+does something concrete: it mints the badge. Finishing the streak
+and claiming the reward become one and the same visit.
 """
 
 from pathlib import Path
